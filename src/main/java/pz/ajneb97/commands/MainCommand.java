@@ -96,7 +96,7 @@ public class MainCommand implements CommandExecutor, TabCompleter {
         if(plugin.getConfigsManager().getMainConfigManager().isBetSystemEnabled() && args.length >= 3){
             try{
                 bet = Double.parseDouble(args[2]);
-                if(bet <= 0){
+                if (!Double.isFinite(bet) || bet <= 0) {
                     msgManager.sendMessage(player,messagesConfig.getString("betInvalid"),true);
                     return;
                 }
